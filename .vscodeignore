@@ -1,0 +1,12 @@
+.vscode/
+src/
+test/
+scripts/
+node_modules/
+tsconfig.json
+.gitignore
+dist/test/
+dist/core-controller.*
+*.vsix
+*.map
+

@@ -1,0 +1,117 @@
+{
+  "name": "agy-session-lens",
+  "displayName": "Session Lens",
+  "description": "Read-only VS Code sidebar for Antigravity (agy) & Gemini CLI (~/.gemini/) telemetry: context window gauge, prompt cache waste, cost analytics, 53-week heatmap, search & fork.",
+  "version": "1.1.1",
+  "publisher": "HadesPTIT",
+  "icon": "assets/logo.png",
+  "license": "MIT",
+  "homepage": "https://github.com/HadesPTIT/agy-session-lens#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/HadesPTIT/agy-session-lens.git"
+  },
+  "bugs": {
+    "url": "https://github.com/HadesPTIT/agy-session-lens/issues"
+  },
+  "engines": {
+    "vscode": "^1.95.0",
+    "node": ">=20.0.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "telemetry",
+    "tokens",
+    "analytics",
+    "gemini-cli",
+    "antigravity",
+    "context-window",
+    "prompt-cache"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onView:sessionLens.sidebarView",
+    "onCommand:sessionLens.open",
+    "onCommand:sessionLens.refresh",
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "session-lens",
+          "title": "Session Lens",
+          "icon": "assets/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "session-lens": [
+        {
+          "type": "webview",
+          "id": "sessionLens.sidebarView",
+          "name": "Telemetry & Analytics"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "sessionLens.open",
+        "title": "Session Lens: Open Sidebar"
+      },
+      {
+        "command": "sessionLens.refresh",
+        "title": "Session Lens: Refresh Telemetry"
+      },
+      {
+        "command": "sessionLens.search",
+        "title": "Session Lens: Search Transcripts"
+      }
+    ],
+    "configuration": {
+      "title": "Session Lens",
+      "properties": {
+        "sessionLens.geminiHome": {
+          "type": "string",
+          "default": "",
+          "description": "Optional override path for ~/.gemini directory. Leave empty to use the default ~/.gemini path."
+        },
+        "sessionLens.enableSqliteEnrichment": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable optional read-only SQLite enrichment (conversations/*.db via Node built-in node:sqlite) when available. Falls back gracefully to pure JSON/JSONL logs when disabled or unavailable."
+        },
+        "sessionLens.showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show active session context and cost summary in the VS Code status bar."
+        },
+        "sessionLens.pollIntervalMs": {
+          "type": "number",
+          "default": 4000,
+          "minimum": 1500,
+          "maximum": 60000,
+          "description": "Background refresh interval (ms) while the Session tab is visible."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/build.mjs --tests && node --test dist/test/*.test.mjs",
+    "dev": "node scripts/dev-preview.mjs",
+    "package": "npm run build && npx --yes @vscode/vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.95.0",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.2"
+  }
+}
+
