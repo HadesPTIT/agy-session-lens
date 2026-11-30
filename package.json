@@ -1,10 +1,14 @@
 {
   "name": "agy-session-lens",
-  "displayName": "Session Lens",
+  "displayName": "Agy Session Lens",
   "description": "Read-only VS Code sidebar for Antigravity (agy) & Gemini CLI (~/.gemini/) telemetry: context window gauge, prompt cache waste, cost analytics, 53-week heatmap, search & fork.",
   "version": "1.1.1",
   "publisher": "HadesPTIT",
   "icon": "assets/logo.png",
+  "galleryBanner": {
+    "color": "#0d1117",
+    "theme": "dark"
+  },
   "license": "MIT",
   "homepage": "https://github.com/HadesPTIT/agy-session-lens#readme",
   "repository": {
@@ -14,6 +18,7 @@
   "bugs": {
     "url": "https://github.com/HadesPTIT/agy-session-lens/issues"
   },
+  "qna": "https://github.com/HadesPTIT/agy-session-lens/issues",
   "engines": {
     "vscode": "^1.95.0",
     "node": ">=20.0.0"
@@ -23,13 +28,16 @@
     "Other"
   ],
   "keywords": [
+    "antigravity",
+    "agy",
+    "gemini-cli",
     "telemetry",
     "tokens",
     "analytics",
-    "gemini-cli",
-    "antigravity",
     "context-window",
-    "prompt-cache"
+    "prompt-cache",
+    "read-only",
+    "offline"
   ],
   "main": "./dist/extension.js",
   "activationEvents": [
